@@ -122,25 +122,43 @@ var B={1:[["حي 20 اوت رقم 3 مقابل المسجد","06-63-89-62-42"]],
 function renderOffices(w,bl){
   var previous=document.querySelector('input[name="bo"]:checked');
   var selected=previous?previous.value:"0";
+  var offices=(w&&Array.isArray(B[Number(w.c)]))?B[Number(w.c)]:[];
   bl.replaceChildren();
-  if(!w||!w.b)return;
-  var offices=B[w.c]||[];
-  var heading=document.createElement("label");heading.className="f";
+  bl.hidden=false;
+  bl.removeAttribute("hidden");
+  bl.style.cssText="display:block!important;visibility:visible!important;opacity:1!important;width:100%;color:#0e2352;";
+  var heading=document.createElement("label");
+  heading.className="f";
+  heading.style.cssText="display:flex!important;align-items:center;gap:8px;color:#0e2352!important;visibility:visible!important;opacity:1!important;";
   var logo=document.createElement("i");logo.className="hhd";logo.setAttribute("role","img");logo.setAttribute("aria-label","HHD");
-  heading.appendChild(logo);heading.appendChild(document.createTextNode("اختر مكتب HHD"));bl.appendChild(heading);
+  heading.appendChild(logo);
+  heading.appendChild(document.createTextNode("اختر مكتب HHD"));
+  bl.appendChild(heading);
+  if(!offices.length){
+    var empty=document.createElement("p");
+    empty.textContent="لا توجد مكاتب مسجلة لهذه الولاية.";
+    empty.style.cssText="display:block!important;color:#0e2352!important;background:#fff;padding:12px;border:1px solid #c9d3e6;border-radius:10px;";
+    bl.appendChild(empty);
+    return;
+  }
   offices.forEach(function(o,i){
-    var label=document.createElement("label");label.className="pk";
+    var label=document.createElement("label");
+    label.className="pk";
+    label.style.cssText="display:flex!important;align-items:flex-start;gap:8px;width:100%;min-height:48px;margin:10px 0;padding:12px;border:2px solid #c9d3e6;border-radius:12px;background:#fff;color:#0e2352!important;visibility:visible!important;opacity:1!important;cursor:pointer;";
     var radio=document.createElement("input");radio.type="radio";radio.name="bo";radio.value=String(i);
+    radio.style.cssText="display:inline-block!important;flex:none;margin:4px 0 0;visibility:visible!important;opacity:1!important;";
     radio.checked=String(i)===selected||(!offices.some(function(_,j){return String(j)===selected})&&i===0);
-    var name=document.createElement("b");name.textContent=o[0];
-    var phone=document.createElement("small");phone.dir="ltr";phone.textContent=o[1];
-    label.append(radio,name,phone);bl.appendChild(label);
+    var details=document.createElement("span");details.style.cssText="display:block!important;flex:1;color:#0e2352!important;visibility:visible!important;opacity:1!important;";
+    var name=document.createElement("b");name.textContent=String(o[0]||"");name.style.cssText="display:block!important;color:#0e2352!important;font-weight:700;";
+    var phone=document.createElement("small");phone.dir="ltr";phone.textContent=String(o[1]||"");phone.style.cssText="display:block!important;color:#587092!important;margin-top:4px;";
+    details.appendChild(name);details.appendChild(phone);
+    label.appendChild(radio);label.appendChild(details);bl.appendChild(label);
   });
-} function upd(){var w=cur(),p=pk(),m=md(),q=qty(),sub=q*P[p][1];$("officeMode").hidden=!(w&&w.b&&(B[w.c]||[]).length);
+} function upd(){var w=cur(),p=pk(),m=md(),q=qty(),sub=q*P[p][1];var hasOffices=!!(w&&w.b&&Array.isArray(B[Number(w.c)])&&B[Number(w.c)].length);$("officeMode").hidden=!hasOffices;
 if(w&&!w.b&&m=="bur"){document.querySelector('input[name=m][value=dom]').checked=true;m="dom"}
 $("pd").textContent=w?f(w.d):"—";$("pb").textContent=w?(w.b?f(w.b):"غير متوفر"):"—";
-$("aw").hidden=m!="dom";$("a").required=m=="dom";var bl=$("bl");bl.hidden=!(w&&m=="bur");
-if(w&&m=="bur")renderOffices(w,bl);else bl.replaceChildren();
+$("aw").hidden=m!="dom";$("a").required=m=="dom";var bl=$("bl");bl.hidden=!(w&&m=="bur"&&hasOffices);
+if(w&&m=="bur"&&hasOffices)renderOffices(w,bl);else {bl.replaceChildren();bl.hidden=true;bl.style.display="none";}
 var l=w?(m=="dom"?w.d:w.b):null;
 $("tp").textContent=q+" × "+f(P[p][1]);$("subtotal").textContent=f(sub);$("tl").textContent=l===null?"اختر الولاية":f(l);$("tt").textContent=l===null?"—":f(sub+l)}
 document.getElementById("f").addEventListener("change",upd);document.getElementById("qty").addEventListener("input",upd);document.getElementById("qtyMinus").addEventListener("click",function(){$("qty").value=Math.max(1,qty()-1);upd()});document.getElementById("qtyPlus").addEventListener("click",function(){$("qty").value=Math.min(20,qty()+1);upd()});upd();
