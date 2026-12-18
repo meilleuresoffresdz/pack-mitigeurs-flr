@@ -99,7 +99,7 @@ button{background:linear-gradient(#2358c4,#123a94);font-family:inherit;font-size
 
 
 <div class="qty-wrap"><label for="qty">الكمية</label><div class="qty-control"><button type="button" id="qtyMinus" aria-label="تقليل الكمية">−</button><input type="number" id="qty" min="1" max="20" step="1" value="1"><button type="button" id="qtyPlus" aria-label="زيادة الكمية">+</button></div></div>
-<h2 style="margin-top:20px">2. معلوماتك</h2>
+<h2 id="info" style="margin-top:20px">2. معلوماتك</h2>
 <label class="f">الاسم واللقب <span class="req">*</span></label><input type="text" id="n" required autocomplete="name">
 <label class="f">رقم الهاتف <span class="req">*</span></label><input type="tel" dir="ltr" id="t" required inputmode="tel" pattern="0[567][0-9]{8}" placeholder="05 / 06 / 07 XX XX XX XX" autocomplete="tel" title="10 أرقام، مثال : 0550123456">
 <label class="f">الولاية <span class="req">*</span></label><select id="w" required></select>
@@ -184,7 +184,7 @@ function cp(){var e=$("wt");e.select();try{navigator.clipboard.writeText(e.value
 (function(){var ph=document.querySelectorAll(".ph"),ks=["A","B","C","D"];
 function sync(){var v=pk();ph.forEach(function(e,i){e.classList.toggle("sel",ks[i]===v)});$("selpk").innerHTML="<b>"+P[v][0]+"</b><span>"+f(P[v][1])+"</span><a href=\"#top\" id=\"chg\">لتغيير الباك اضغط على صورته</a>"}
 ph.forEach(function(e,i){e.setAttribute("role","button");e.tabIndex=0;
-function go(){var r=document.querySelector('input[name=pk][value='+ks[i]+']');r.checked=true;r.dispatchEvent(new Event("change",{bubbles:true}));sync();$("f").scrollIntoView({behavior:"smooth",block:"start"})}
+function go(){var r=document.querySelector('input[name=pk][value='+ks[i]+']');r.checked=true;r.dispatchEvent(new Event("change",{bubbles:true}));sync();$("info").scrollIntoView({behavior:"smooth",block:"start"})}
 e.addEventListener("click",go);e.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go()}})});
 $("f").addEventListener("change",sync);sync();document.addEventListener("click",function(ev){if(ev.target.id==="chg"){ev.preventDefault();ph[0].scrollIntoView({behavior:"smooth",block:"start"})}})})();
 </script></body></html>
